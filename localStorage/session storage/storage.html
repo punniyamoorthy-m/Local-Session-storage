@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session Storage</title>
+</head>
+<body>
+
+    <input type="color" id="color">
+
+    <h1>Session Storage</h1>
+    
+    <script>
+
+const colorInput = document.querySelector('#color')
+
+// Check if a color is already saved in sessionStorage
+const ifColorCodeExist = sessionStorage.getItem('color')
+
+if (ifColorCodeExist) {
+  document.documentElement.style.backgroundColor = ifColorCodeExist
+  colorInput.value = ifColorCodeExist
+}
+
+// Update color and sessionStorage when user changes the color
+colorInput.addEventListener('change', (event) => {
+  const colorCode = event.target.value
+  document.documentElement.style.backgroundColor = colorCode
+  sessionStorage.setItem('color', colorCode)
+})
+    </script>
+</body>
+</html>
